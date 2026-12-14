@@ -1,0 +1,108 @@
+================================================================================
+MULTI-ELEVATOR COORDINATION LOGIC & EVENT-LIST ARCHITECTURE
+Six-Story Hotel + Basement Discrete-Event Simulation
+Team Members: Steven Ou, Brandon Cho
+================================================================================
+
+1. OVERVIEW OF LIST ARCHITECTURE (SINGLE FEL + PER-FLOOR DEL)
+--------------------------------------------------------------------------------
+To model multiple cooperating elevators cleanly, the simulation maintains:
+  - One (1) Future Event List (FEL): Holds all time-advancing events, including
+    upcoming CUSTOMER_ARRIVAL events and any ELEVATOR_k_EVENT for elevators
+    currently MOVING between floors.
+  - Seven (7) Delayed Event Lists (DEL[0] through DEL[6]): One DEL per floor
+    (Floor 0 = Basement, Floor 1 = Lobby, Floors 2–6 = Guest Floors). Each
+    floor's DEL holds elevators that are currently STATIONARY at that floor—
+    either while passengers are boarding/alighting or while the elevator is
+    IDLE waiting for a hall button to be pressed.
+
+Every elevator k (k = 1, ..., N) has its own distinct event type
+(ELEVATOR_k_EVENT) and exists on EITHER the FEL OR one floor's DEL at all times.
+
+2. ELEVATOR MASTER LIST (INTER-ELEVATOR COMMUNICATION)
+--------------------------------------------------------------------------------
+Because elevators must cooperate and avoid sending multiple cars to the same
+hall call, all elevators share a centralized Master List. Each entry k in the
+Master List stores:
+  - elevator_id      : Integer 1..N
+  - current_floor    : Integer 0..6 (floor currently at, or last floor passed)
+  - target_floor     : Integer 0..6 (or NONE if IDLE)
+  - direction        : UP, DOWN, or NONE
+  - status           : MOVING, BOARDING, ALIGHTING, or IDLE
+  - list_location    : FEL or DEL[current_floor]
+  - assigned_calls   : Set of floors assigned to this elevator
+  - passenger_stack  : LIFO stack of onboard passengers (unlimited capacity)
+
+3. EVENT LOGIC & STATE TRANSITIONS
+--------------------------------------------------------------------------------
+A. CUSTOMER_ARRIVAL at Floor f:
+   1. Record guest arrival time (t_arrival = CLOCK) and push guest onto
+      Floor f's FCFS waiting queue.
+   2. Set hall call flag for Floor f (DOWN for Floors 2–6; UP for Floor 0).
+   3. Schedule the next CUSTOMER_ARRIVAL on the FEL using Exp(MEAN_INTERARRIVAL).
+   4. Invoke Central Dispatcher (Section 4) to assign an elevator if needed.
+
+B. ELEVATOR_k_EVENT (Arriving at Next Floor f from the FEL):
+   1. Update Master List: current_floor = f.
+   2. Check if Elevator k needs to stop at Floor f (either Floor f is in
+      assigned_calls, or f == 1 and passenger_stack is non-empty):
+      - IF PASSING THROUGH (no stop required):
+        Keep Elevator k on the FEL. Determine the next floor (f + 1 if UP,
+        f - 1 if DOWN) and schedule ELEVATOR_k_EVENT at:
+          CLOCK + PASS_FLOOR_TIME (10 s) if next floor is also a pass-through,
+          or CLOCK + STOP_FLOOR_TIME (15 s) if stopping at the next floor.
+      - IF STOPPING AT FLOOR f:
+        Remove Elevator k from the FEL and place it on DEL[f].
+        * If f == 1 (Lobby) and passenger_stack is non-empty:
+          Set status = ALIGHTING. Pop passengers in LIFO order at EXIT_TIME
+          (2 s/person). For each exiting guest, compute T_sys = t_exit - t_arrival.
+        * If Floor f has waiting guests in the FCFS queue:
+          Set status = BOARDING. Board all waiting guests in FCFS order at
+          BOARD_TIME (2 s/person), pushing each onto passenger_stack. Clear
+          Floor f's hall call flag.
+        * After boarding/alighting completes:
+          Check if Elevator k has passengers aboard or pending assigned calls.
+          - If YES: Remove Elevator k from DEL[f], set direction toward next
+            destination, set status = MOVING, and place ELEVATOR_k_EVENT back
+            on the FEL (+10 s or +15 s for the next floor segment).
+          - If NO: Invoke Empty Elevator Idle Policy (Section 5).
+
+4. CENTRAL DISPATCHER (COOPERATIVE HALL-CALL ASSIGNMENT)
+--------------------------------------------------------------------------------
+When a hall button is pressed on Floor f:
+  Step 1: Check Master List to see if Floor f is already in any elevator's
+          assigned_calls. If so, do nothing (prevent duplicate dispatch).
+  Step 2: Check for any MOVING elevator on the FEL that is currently heading
+          toward Floor f in the matching direction (e.g., moving DOWN from a
+          higher floor toward Floor f). If found, add Floor f to its
+          assigned_calls so it absorbs the stop on the way.
+  Step 3: Otherwise, search the Master List for all IDLE elevators currently
+          sitting on any floor's DEL. Select the IDLE elevator with the minimum
+          floor distance |current_floor - f|.
+          - Remove that elevator from its DEL[current_floor].
+          - Add Floor f to its assigned_calls, set direction, status = MOVING.
+          - Schedule ELEVATOR_k_EVENT on the FEL for its next floor segment.
+  Step 4: If all elevators are busy and none can absorb Floor f, leave Floor f's
+          hall call flag active. The next elevator that empties will claim it.
+
+5. EMPTY ELEVATOR IDLE POLICY
+--------------------------------------------------------------------------------
+When an elevator finishes alighting its last passenger (at Floor 1 in the
+morning rush) and has no remaining assigned_calls:
+  1. Check if any floor in the building has an unassigned pending hall call.
+     - If YES: Assign the elevator to the highest waiting upper floor (Floors
+       2–6) for a downward sweep, or to Floor 0 (Basement) if only Basement is
+       waiting. Remove it from DEL[1] and schedule it on the FEL.
+     - If NO: Keep the elevator stationary with doors closed at its current
+       floor (Floor 1) on DEL[1]. Set status = IDLE, direction = NONE, and
+       list_location = DEL[1]. It will remain on DEL[1] until woken by a
+       future CUSTOMER_ARRIVAL.
+
+6. TRACE OUTPUT REQUIREMENT (FIRST 30 EVENTS)
+--------------------------------------------------------------------------------
+For each of the first 30 events, the trace prints:
+  - Simulation CLOCK time and Event Type (CUSTOMER_ARRIVAL or ELEVATOR_k_EVENT)
+  - Separate status block for EACH elevator (k = 1..N):
+    [Elevator k | Floor | Direction | Status | List (FEL or DEL[f]) | Onboard]
+  - Waiting queue lengths per floor (Floors 0–6)
+================================================================================

@@ -1,0 +1,173 @@
+Steven Ou, Brandon Cho                                                           12/13/26
+
+=== SIMULATION EVENT TRACE (N = 3, FIRST 30 EVENTS) ===
+
+Event #01 | CLOCK:   30.60 s | CUSTOMER_ARRIVAL (Floor 0)
+  [Elevator 1 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #02 | CLOCK:   40.25 s | CUSTOMER_ARRIVAL (Floor 2)
+  [Elevator 1 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:1 F1:0 F2:1 F3:0 F4:0 F5:0 F6:0
+Event #03 | CLOCK:   45.60 s | ELEVATOR_1_EVENT (Arrived Floor 0)
+  [Elevator 1 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:1 F3:0 F4:0 F5:0 F6:0
+Event #04 | CLOCK:   55.25 s | ELEVATOR_2_EVENT (Arrived Floor 2)
+  [Elevator 1 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #05 | CLOCK:   62.60 s | ELEVATOR_1_EVENT (Arrived Floor 1)
+  [Elevator 1 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 2 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #06 | CLOCK:   72.25 s | ELEVATOR_2_EVENT (Arrived Floor 1)
+  [Elevator 1 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #07 | CLOCK:   74.13 s | CUSTOMER_ARRIVAL (Floor 2)
+  [Elevator 1 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:1 F3:0 F4:0 F5:0 F6:0
+Event #08 | CLOCK:   89.13 s | ELEVATOR_1_EVENT (Arrived Floor 2)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #09 | CLOCK:  100.91 s | CUSTOMER_ARRIVAL (Floor 0)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #10 | CLOCK:  103.86 s | CUSTOMER_ARRIVAL (Floor 6)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:1
+Event #11 | CLOCK:  104.67 s | CUSTOMER_ARRIVAL (Floor 6)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:2
+Event #12 | CLOCK:  106.13 s | ELEVATOR_1_EVENT (Arrived Floor 1)
+  [Elevator 1 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:2
+Event #13 | CLOCK:  113.86 s | ELEVATOR_3_EVENT (Arrived Floor 2)
+  [Elevator 1 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 2 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:2
+Event #14 | CLOCK:  115.91 s | ELEVATOR_2_EVENT (Arrived Floor 0)
+  [Elevator 1 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 2 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 2 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:2
+Event #15 | CLOCK:  120.98 s | CUSTOMER_ARRIVAL (Floor 4)
+  [Elevator 1 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 2 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:1 F5:0 F6:2
+Event #16 | CLOCK:  123.86 s | ELEVATOR_3_EVENT (Arrived Floor 3)
+  [Elevator 1 | Floor 1 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 3 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:1 F5:0 F6:2
+Event #17 | CLOCK:  130.98 s | ELEVATOR_1_EVENT (Arrived Floor 2)
+  [Elevator 1 | Floor 2 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 3 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:1 F5:0 F6:2
+Event #18 | CLOCK:  132.91 s | ELEVATOR_2_EVENT (Arrived Floor 1)
+  [Elevator 1 | Floor 2 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 3 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:1 F5:0 F6:2
+Event #19 | CLOCK:  133.86 s | ELEVATOR_3_EVENT (Arrived Floor 4)
+  [Elevator 1 | Floor 2 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 4 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:1 F5:0 F6:2
+Event #20 | CLOCK:  140.98 s | ELEVATOR_1_EVENT (Arrived Floor 3)
+  [Elevator 1 | Floor 3 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 4 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:1 F5:0 F6:2
+Event #21 | CLOCK:  143.86 s | ELEVATOR_3_EVENT (Arrived Floor 5)
+  [Elevator 1 | Floor 3 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 5 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:1 F5:0 F6:2
+Event #22 | CLOCK:  155.98 s | ELEVATOR_1_EVENT (Arrived Floor 4)
+  [Elevator 1 | Floor 4 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 5 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 0]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:2
+Event #23 | CLOCK:  158.86 s | ELEVATOR_3_EVENT (Arrived Floor 6)
+  [Elevator 1 | Floor 4 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 6 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #24 | CLOCK:  167.98 s | ELEVATOR_1_EVENT (Arrived Floor 3)
+  [Elevator 1 | Floor 3 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: NONE | Status: IDLE      | List: DEL[1] | Onboard: 0]
+  [Elevator 3 | Floor 6 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #25 | CLOCK:  170.72 s | CUSTOMER_ARRIVAL (Floor 0)
+  [Elevator 1 | Floor 3 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 6 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #26 | CLOCK:  172.86 s | ELEVATOR_3_EVENT (Arrived Floor 5)
+  [Elevator 1 | Floor 3 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 5 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #27 | CLOCK:  177.98 s | ELEVATOR_1_EVENT (Arrived Floor 2)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 5 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #28 | CLOCK:  182.86 s | ELEVATOR_3_EVENT (Arrived Floor 4)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 1 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 0]
+  [Elevator 3 | Floor 4 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:1 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #29 | CLOCK:  185.72 s | ELEVATOR_2_EVENT (Arrived Floor 0)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 4 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+Event #30 | CLOCK:  192.86 s | ELEVATOR_3_EVENT (Arrived Floor 3)
+  [Elevator 1 | Floor 2 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 2 | Floor 0 | Dir: UP   | Status: MOVING    | List: FEL    | Onboard: 1]
+  [Elevator 3 | Floor 3 | Dir: DOWN | Status: MOVING    | List: FEL    | Onboard: 2]
+  Floor Queues -> F0:0 F1:0 F2:0 F3:0 F4:0 F5:0 F6:0
+
+=== PERFORMANCE SUMMARY (SIM_DURATION = 7200 s) ===
+N    | Guests Served | Mean T_sys (s)  | Std Dev (s)  | Target <= 90s
+--------------------------------------------------------------------
+2    | 240           | 83.86           | 39.11        | PASS
+3    | 240           | 69.87           | 30.92        | PASS
+4    | 240           | 67.97           | 30.45        | PASS
+
+=== SYSTEM TIME FREQUENCY HISTOGRAM (N = 3) ===
+      0-   15 s |                                          (0)
+     15-   30 s | ####                                     (7)
+     30-   45 s | ######################################## (63)
+     45-   60 s | ##########################               (42)
+     60-   75 s | ####################                     (32)
+     75-   90 s | ###############                          (25)
+     90-  105 s | ##################                       (29)
+    105-  120 s | ###################                      (30)
+    120-  135 s | #####                                    (9)
+    135-  150 s | #                                        (3)

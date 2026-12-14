@@ -1,0 +1,100 @@
+Steven Ou                                                               10/20/2026
+
+M/M/1 Queue 3rd try Results:
+
+--- Trace of First 25 Events ---
+
+[0.2843] Event: ARRIVAL | Job ID: 1 | Server: 0 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 2 at time 2.4042
+   -> FEL ACTION: Server idle. Job 1 enters service. Scheduled DEPARTURE at time 0.5332
+--------------------------------------------------------
+[0.5332] Event: DEPARTURE | Job ID: 1 | Server: 1 | DelayedList Size: 0
+   -> QUEUE ACTION: Delayed list empty. Server becomes idle.
+--------------------------------------------------------
+[2.4042] Event: ARRIVAL | Job ID: 2 | Server: 0 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 3 at time 3.0493
+   -> FEL ACTION: Server idle. Job 2 enters service. Scheduled DEPARTURE at time 3.2120
+--------------------------------------------------------
+[3.0493] Event: ARRIVAL | Job ID: 3 | Server: 1 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 4 at time 5.9279
+   -> DELAY ACTION: Server busy. Job 3 added to delayed list.
+--------------------------------------------------------
+[3.2120] Event: DEPARTURE | Job ID: 2 | Server: 1 | DelayedList Size: 1
+   -> FEL ACTION: Pulled Job 3 from delayed list. ScheduledDEPARTURE at time 3.9902
+--------------------------------------------------------
+[3.9902] Event: DEPARTURE | Job ID: 3 | Server: 1 | DelayedList Size: 0
+   -> QUEUE ACTION: Delayed list empty. Server becomes idle.
+--------------------------------------------------------
+[5.9279] Event: ARRIVAL | Job ID: 4 | Server: 0 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 5 at time 7.2997
+   -> FEL ACTION: Server idle. Job 4 enters service. Scheduled DEPARTURE at time 7.8737
+--------------------------------------------------------
+[7.2997] Event: ARRIVAL | Job ID: 5 | Server: 1 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 6 at time 7.8365
+   -> DELAY ACTION: Server busy. Job 5 added to delayed list.
+--------------------------------------------------------
+[7.8365] Event: ARRIVAL | Job ID: 6 | Server: 1 | Delayed List Size: 1
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 7 at time 11.4304
+   -> DELAY ACTION: Server busy. Job 6 added to delayed list.
+--------------------------------------------------------
+[7.8737] Event: DEPARTURE | Job ID: 4 | Server: 1 | DelayedList Size: 2
+   -> FEL ACTION: Pulled Job 5 from delayed list. ScheduledDEPARTURE at time 8.1994
+--------------------------------------------------------
+[8.1994] Event: DEPARTURE | Job ID: 5 | Server: 1 | DelayedList Size: 1
+   -> FEL ACTION: Pulled Job 6 from delayed list. ScheduledDEPARTURE at time 8.2629
+--------------------------------------------------------
+[8.2629] Event: DEPARTURE | Job ID: 6 | Server: 1 | DelayedList Size: 0
+   -> QUEUE ACTION: Delayed list empty. Server becomes idle.
+--------------------------------------------------------
+[11.4304] Event: ARRIVAL | Job ID: 7 | Server: 0 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 8 at time 20.3776
+   -> FEL ACTION: Server idle. Job 7 enters service. Scheduled DEPARTURE at time 11.4382
+--------------------------------------------------------
+[11.4382] Event: DEPARTURE | Job ID: 7 | Server: 1 | Delayed List Size: 0
+   -> QUEUE ACTION: Delayed list empty. Server becomes idle.
+--------------------------------------------------------
+[20.3776] Event: ARRIVAL | Job ID: 8 | Server: 0 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 9 at time 20.9802
+   -> FEL ACTION: Server idle. Job 8 enters service. Scheduled DEPARTURE at time 20.8692
+--------------------------------------------------------
+[20.8692] Event: DEPARTURE | Job ID: 8 | Server: 1 | Delayed List Size: 0
+   -> QUEUE ACTION: Delayed list empty. Server becomes idle.
+--------------------------------------------------------
+[20.9802] Event: ARRIVAL | Job ID: 9 | Server: 0 | Delayed List Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 10 at time 27.1708
+   -> FEL ACTION: Server idle. Job 9 enters service. Scheduled DEPARTURE at time 24.7498
+--------------------------------------------------------
+[24.7498] Event: DEPARTURE | Job ID: 9 | Server: 1 | Delayed List Size: 0
+   -> QUEUE ACTION: Delayed list empty. Server becomes idle.
+--------------------------------------------------------
+[27.1708] Event: ARRIVAL | Job ID: 10 | Server: 0 | DelayedList Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 11 at time 27.9767
+   -> FEL ACTION: Server idle. Job 10 enters service. Scheduled DEPARTURE at time 28.0874
+--------------------------------------------------------
+[27.9767] Event: ARRIVAL | Job ID: 11 | Server: 1 | DelayedList Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 12 at time 31.8077
+   -> DELAY ACTION: Server busy. Job 11 added to delayed list.
+--------------------------------------------------------
+[28.0874] Event: DEPARTURE | Job ID: 10 | Server: 1 | Delayed List Size: 1
+   -> FEL ACTION: Pulled Job 11 from delayed list. Scheduled DEPARTURE at time 28.1140
+--------------------------------------------------------
+[28.1140] Event: DEPARTURE | Job ID: 11 | Server: 1 | Delayed List Size: 0
+   -> QUEUE ACTION: Delayed list empty. Server becomes idle.
+--------------------------------------------------------
+[31.8077] Event: ARRIVAL | Job ID: 12 | Server: 0 | DelayedList Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 13 at time 33.6298
+   -> FEL ACTION: Server idle. Job 12 enters service. Scheduled DEPARTURE at time 34.2089
+--------------------------------------------------------
+[33.6298] Event: ARRIVAL | Job ID: 13 | Server: 1 | DelayedList Size: 0
+   -> FEL ACTION: Scheduled Future ARRIVAL for Job 14 at time 34.2306
+   -> DELAY ACTION: Server busy. Job 13 added to delayed list.
+--------------------------------------------------------
+[34.2089] Event: DEPARTURE | Job ID: 12 | Server: 1 | Delayed List Size: 1
+   -> FEL ACTION: Pulled Job 13 from delayed list. Scheduled DEPARTURE at time 35.1700
+--------------------------------------------------------
+
+--- Final Simulation Results ---
+Total Customers Departed: 1000
+Avg Interarrival Time:    1.2152 (Expected: 1.2500)
+Avg Busy Period:          6.3860 (Expected: 5.0000)
+Avg Delay in Queue:       4.6145 (Expected: 4.0000)
