@@ -1,5 +1,6 @@
 Steven Ou, Brandon Cho                                                           12/13/26
 
+
 === SIMULATION EVENT TRACE (N = 3, FIRST 30 EVENTS) ===
 ------------------------------------------------------------------------------------------
 Event #00 | CLOCK:    0.00 s | INITIALIZATION (Simulation Start)
