@@ -381,11 +381,19 @@ class HotelElevatorSimulation:
         self.trace_lines.append("\n".join(lines))
 
     def run(self):
+        # Seed initial CUSTOMER_ARRIVAL at t = 0.00s
         first_t = self.sample_interarrival()
+        first_floor = self.sample_origin_floor()
         if first_t <= SIM_DURATION:
-            self.schedule_fel(
-                first_t, "CUSTOMER_ARRIVAL", {"floor": self.sample_origin_floor()}
-            )
+            self.schedule_fel(first_t, "CUSTOMER_ARRIVAL", {"floor": first_floor})
+
+        # Record Event #00 (Initial State at CLOCK = 0.00 s)
+        if self.enable_trace:
+            init_notes = [
+                f"Simulation initialized at t=0.00s. All {self.num_elevators} elevators start IDLE on DEL[{LOBBY_FLOOR}] (Main Lobby).",
+                f"Scheduled first CUSTOMER_ARRIVAL at Floor {first_floor} on FEL for t={first_t:.2f}s."
+            ]
+            self.record_trace("INITIALIZATION", "Simulation Start", init_notes)
 
         while self.fel:
             event_time, _, event_type, payload = heapq.heappop(self.fel)
